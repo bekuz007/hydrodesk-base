@@ -33,6 +33,8 @@ rs = (75.5, 20, 1.2, 40, 54)
 pad_cx, pad_cy = 126, 50
 lc_x0, lc_y0, lc_z0 = pad_cx - 6.35, 10, 5
 pad_top_z = 22.3
+M4_Y = (15, 30)   # M4-Gewinde der Zelle/M4-Schrauben (hydrodesk_base.scad: lc_m4_end = 5; Pad mit Langloechern Y 12-15 / 27-30)
+M5_Y = (70, 85)   # M5-Bodenloecher/Zellen-Gewinde hinten
 cov_bosses = [(77, 9.2), (77, 93), (175.5, 20), (175.5, 80)]
 led_x0, led_x1 = 6.5, 173.5                     # Lichtkammer vorne
 led_d, cob_t, cob_len, cob_z, cob_w = 5.7, 2.5, 162.5, 8.75, 5.0   # COB-Streifen WS2812B (26 LEDs) auf der Kammer-Rueckwand
@@ -480,7 +482,7 @@ def make_loadcell():
         return mesh_from('cut', v, f, M['black'])
     cut.append(xcyl(x0-2, 46.0, z0+w/2, 8.6, w+4)); cut.append(xcyl(x0-2, 54.0, z0+w/2, 8.6, w+4))
     cut.append(box('cutb', x0-2, 46.0, z0+w/2-1.6, w+4, 8.0, 3.2, M['black'], 0))
-    for yy, d in [(15, 4.0), (30, 4.0), (70, 5.0), (85, 5.0)]:
+    for yy, d in [(M4_Y[0], 4.0), (M4_Y[1], 4.0), (M5_Y[0], 5.0), (M5_Y[1], 5.0)]:
         cut.append(cyl('cutv', pad_cx, yy, z0-2, d, w+4, M['black'], 32))
     bar.modifiers.clear()
     for c in cut:
@@ -632,7 +634,7 @@ if MODE == 'explosion':
     for i, (x, y) in enumerate(cyd_holes + cov_bosses): sc += m3('M3_%d' % i, x, y, H + Z['m3'])
     group('m3', sc); anchor('m3', 'm3', (175.5, 80, H+Z['m3']-1))
     s4 = []
-    for i, yy in enumerate([15, 30]): s4 += screw_down('M4_%d' % i, pad_cx, yy, pad_top_z + Z['m4'], 4, 10, 8.4)
+    for i, yy in enumerate(M4_Y): s4 += screw_down('M4_%d' % i, pad_cx, yy, pad_top_z + Z['m4'], 4, 10, 8.4)
     group('m4', s4); anchor('m4', 'm4', (pad_cx+4, 30, pad_top_z+Z['m4']))
     s5 = []
     for i, yy in enumerate([85, 70]): s5 += screw_up('M5_%d' % i, pad_cx, yy, Z['m5'], 5, 12, 10.5)
@@ -645,7 +647,7 @@ if MODE == 'explosion':
     for (x, y) in cov_bosses: dashed('g', (x, y, 21), (x, y, H+Z['m3']-12))
     for (x, y) in cyd_holes:
         dashed('g', (x, y, 18.4), (x, y, cyd_pcb_z+Z['B']+CYD_DZ)); dashed('g', (x, y, cyd_pcb_z+Z['B']+CYD_DZ+1.5), (x, y, H+Z['m3']-12))
-    for yy in [15, 30]: dashed('g', (pad_cx, yy, 17.7+Z['B']), (pad_cx, yy, pad_top_z+Z['m4']-10))
+    for yy in M4_Y: dashed('g', (pad_cx, yy, 17.7+Z['B']), (pad_cx, yy, pad_top_z+Z['m4']-10))
     for yy in [70, 85]: dashed('g', (pad_cx, yy, Z['m5']+12), (pad_cx, yy, 0))
     for (x, y) in feet_pos: dashed('g', (x, y, Z['feet']), (x, y, 0))
     cam = camera((90, 50, 93), -28, 24, 1800, lens=100)
@@ -689,7 +691,7 @@ elif MODE == 'produkt':
     sc = []
     for i, (x, y) in enumerate(cyd_holes + cov_bosses): sc += m3('M3_%d' % i, x, y, H)
     group('m3', sc)
-    for i, yy in enumerate([15, 30]): screw_down('M4_%d' % i, pad_cx, yy, pad_top_z, 4, 10, 8.4)
+    for i, yy in enumerate(M4_Y): screw_down('M4_%d' % i, pad_cx, yy, pad_top_z, 4, 10, 8.4)
     for i, yy in enumerate([85, 70]): screw_up('M5_%d' % i, pad_cx, yy, 0.0, 5, 12, 10.5)
     ft = []
     for i, (x, y) in enumerate(feet_pos): ft += foot('Fuss%d' % i, x, y, 1.0)

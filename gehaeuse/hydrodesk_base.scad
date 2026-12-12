@@ -150,7 +150,13 @@ pad_cx = 126;    pad_cy = D/2;
 pad_x0 = pad_cx - pad_size/2;  pad_y0 = pad_cy - pad_size/2;
 open_x0 = pad_cx - open_size/2; open_y0 = pad_cy - open_size/2;
 lc_l = 80; lc_w = 12.7; lc_h = 12.7;       // 5-kg-Biegebalken (TAL220-Bauform)
-lc_hole_end = 5; lc_hole_pitch = 15;       // Loecher bei 5 und 20 mm von jedem Ende (Datenblatt TAL220)
+lc_hole_end = 5; lc_hole_pitch = 15;       // M5-Ende (hinten, Boden): Loecher bei 5 und 20 mm von der Stirnseite (Datenblatt TAL220)
+// M4-Ende (vorne, Pad): Loecher bei 5 und 20 mm von der vorderen Stirnseite (Y = 15 und 30), wie Datenblatt.
+// Beleg (12.12.2026): Mit dem Pad aus c067896 (runde Loecher bei Y = 12/27) passen die Schrauben, aber das Pad sitzt
+// dann 3 mm nach hinten verschoben (+Y) und drueckt hinten gegen Deckel-Oeffnung und Zentrierkragen -> Deckel liegt
+// nicht auf. Die Gewinde der echten Zelle liegen also bei Y = 15/30, nicht bei 12/27.
+// lc_m4_end ist die EINE Quelle fuer Pad-Loecher und Vorschau-Zelle; Blender: M4_Y in real_scene.py / scene.py.
+lc_m4_end = 5;
 lc_y0 = pad_cy - lc_l/2;  lc_y1 = lc_y0 + lc_l;   // Balken laeuft in Y, mittig unter dem Pad
 lc_boss_h = 3.0;                           // Sockel unter festem Ende (M5, hinten, Kabelseite)
 lc_z0 = floor_t + lc_boss_h;               // Unterkante Waegezelle = 5
@@ -162,11 +168,11 @@ notch_w = 8;                               // Ablaufkerbe im Rand (links, Richtu
 rib_t = 1.6;                               // (nicht mehr benutzt)
 chan_w = 15;                               // Breite Freikanal ueber der Zelle (Zelle 12,7)
 pad_sock_y1 = lc_y0 + lc_hole_end + lc_hole_pitch + 4.5;  // Ende Auflage-Sockel (34.5)
-// Korrektur nach Probemontage am echten Geraet (09.11.2026): Die M4-Gewinde der echten Waegezelle lagen
-// ca. 3 mm naeher an der vorderen Pad-Kante (Y = pad_y0) als die Pad-Loecher (Versatz LAENGS der Zelle, in Y;
-// ein erster Versuch mit Langloch in X war falsch). Darum Pad-Loecher von Y = 15/30 auf 12/27 verschoben
-// (7 und 22 mm von der vorderen Pad-Kante statt 10 und 25), runde Loecher wie vorher.
-pad_hole_dy   = -3.0;                      // Verschiebung der Pad-Loecher in Y (Richtung vordere Pad-Kante)
+// Pad-Loecher (Stand 12.12.2026): Langloecher in Y von Y = 12 bis 15 bzw. 27 bis 30 (Lochmitte), Breite 4,8 mm.
+// Bei mittig liegendem Pad (1 mm Luft rundum zur Deckel-Oeffnung) sitzen die Schrauben am hinteren Ende (Y = 15/30).
+// Das vordere Ende (Y = 12/27) ist die Lage des Pads vom 10.11. -> passt fuer beide Lagen; Pad beim Festschrauben mittig halten.
+// Verlauf: 09.11. Langloch in X (a8420ac, falsch), 09.11. rund bei 12/27 (c067896, Pad stoesst hinten an den Deckel).
+pad_hole_slot = 3.0;                       // Langloch-Laenge in Y (Richtung vordere Pad-Kante)
 pad_plate_z = pad_z0 + pad_under;          // 19.9
 pad_top_z   = pad_plate_z + pad_t;         // 22.3
 pad_rim_top = pad_top_z + rim_h;           // 24.6
@@ -475,10 +481,10 @@ module pad(){
     // Freikanal ueber dem Biegebalken: Pad beruehrt die Zelle NUR am vorderen Ende (Sockel, Y < pad_sock_y1)
     translate([pad_cx-chan_w/2, pad_sock_y1, pad_z0-1]) cube([chan_w, pad_y0+pad_size-pad_sock_y1+1, pad_under+1]);
     // M4-Senkschrauben von oben in das freie Ende der Waegezelle
-    // runde Loecher, um pad_hole_dy in Y verschoben (siehe Kommentar bei pad_hole_dy)
-    for (yy=[lc_y0+lc_hole_end+pad_hole_dy, lc_y0+lc_hole_end+lc_hole_pitch+pad_hole_dy]) {
-      translate([pad_cx,yy,pad_z0-1]) cylinder(d=4.8, h=10);   // 4,8 statt 4,5: Spiel fuer Drucktoleranz (09.11.2026)
-      translate([pad_cx,yy,pad_top_z-4.3]) cylinder(r1=0, r2=4.3, h=4.3+e);
+    // Langloecher in Y (siehe pad_hole_slot): Huelle aus Loch/Senkung bei yy-pad_hole_slot und yy
+    for (yy=[lc_y0+lc_m4_end, lc_y0+lc_m4_end+lc_hole_pitch]) {
+      hull() for (dy=[-pad_hole_slot, 0]) translate([pad_cx,yy+dy,pad_z0-1]) cylinder(d=4.8, h=10);   // 4,8: Spiel fuer Drucktoleranz
+      hull() for (dy=[-pad_hole_slot, 0]) translate([pad_cx,yy+dy,pad_top_z-4.3]) cylinder(r1=0, r2=4.3, h=4.3+e);
     }
   }
 }
@@ -546,6 +552,9 @@ module loadcell(){
   color("silver") difference(){
     translate([pad_cx-lc_w/2, lc_y0, lc_z0]) cube([lc_w, lc_l, lc_h]);
     translate([pad_cx-lc_w/2-1, pad_cy, lc_z0+lc_h/2]) rotate([0,90,0]) cylinder(d=8, h=lc_w+2);
+    // Gewindeloecher (nur Vorschau): M4 vorne (Pad) und M5 hinten (Boden), deckungsgleich mit Pad-/Bodenloechern
+    for (yy=[lc_y0+lc_m4_end, lc_y0+lc_m4_end+lc_hole_pitch]) translate([pad_cx,yy,lc_z0-1]) cylinder(d=3.3, h=lc_h+2);
+    for (yy=[lc_y1-lc_hole_end, lc_y1-lc_hole_end-lc_hole_pitch]) translate([pad_cx,yy,lc_z0-1]) cylinder(d=4.2, h=lc_h+2);
   }
 }
 module components(){

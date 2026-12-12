@@ -15,6 +15,8 @@ Gehäuse aus den echten Druck-STLs, alle Platinen mit echten Maßen und Fototext
 
 Stand 10.11.2026: Flaschenplatte mit den Löchern aus der Probemontage (rund Ø 4,8, Mitte 7 und 22 mm von der vorderen Pad-Kante) und die M4-Schrauben an dieser Stelle; .blend/.glb neu gespeichert. Die vier Bilder im Haupt-README (`design/visualisierung/hydrodesk_*.png`) kommen aus diesem Modell (`design/visualisierung/realistisch/render_readme.sh`).
 
+Stand 12.12.2026: Wägezellen-Gewinde und M4-Schrauben bei Y = 15 und 30 mm (5 und 20 mm vom Zellenende), Flaschenplatte mit Langlöchern Y 12–15 / 27–30 (aktuelle pad.stl). .blend/.glb neu erzeugt.
+
 Neu erzeugen (Blender 4.5): `design/visualisierung/realistisch/render_all.sh [Samples]`
 (Quellcode: `src/real_scene.py`, CYD-Rückseite: `src/cyd_layout.py`, Texturen: `src/real_tex.py`).
 Prüfung: `blender -b -P src/real_scene.py -- check x` meldet Kabel, die durch Teile/Wände gehen oder sich überschneiden – aktueller Stand: **34 Litzen, 0 Kollisionen, 0 Überlappungen, zusammen ca. 2,33 m Litze**.

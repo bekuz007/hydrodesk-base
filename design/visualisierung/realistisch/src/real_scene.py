@@ -26,6 +26,11 @@ cyd_holes_uv = [(4, 4), (46, 4), (4, 82), (46, 82)]
 pad_cx = 126
 lc_x0, lc_y0, lc_z0 = pad_cx - 6.35, 10, 5
 pad_top_z = 22.3
+# Schrauben-/Lochlagen entlang der Waegezelle (globales Y, mm), EINE Quelle fuer Zellen-Gewinde und Schrauben.
+# M4 (vorne, Pad): Y = 15/30 = 5 und 20 mm von der Stirnseite (gehaeuse/hydrodesk_base.scad: lc_m4_end = 5);
+# das Pad hat dort Langloecher von Y = 12 bis 15 bzw. 27 bis 30 (pad_hole_slot). M5 (hinten, Boden): Y = 70/85.
+M4_Y = (15, 30)
+M5_Y = (70, 85)
 cov_bosses = [(77, 9.2), (77, 93), (175.5, 20), (175.5, 80)]
 feet_pos = [(11, 11), (169, 11), (11, 89), (169, 89)]
 cob_x0, cob_len, cob_zc = 10.6, 162.5, 8.75   # Annahme: Streifen 1,85 mm rechts von der Mitte (Litzen ins Kabelloch x 8,5-12)
@@ -717,11 +722,11 @@ def make_loadcell():
         cut.append(cyl('c', 36.0, w/2, -2, 8.6, w+4, M['hole'], 48, axis='x', smooth=False))
         cut.append(cyl('c', 44.0, w/2, -2, 8.6, w+4, M['hole'], 48, axis='x', smooth=False))
         cut.append(box('c', -2, 36.0, w/2-1.6, w+4, 8.0, 3.2, M['hole']))
-        for yy, d in ((5, 3.3), (20, 3.3), (60, 4.2), (75, 4.2)):
+        for yy, d in [(y - lc_y0, 3.3) for y in M4_Y] + [(y - lc_y0, 4.2) for y in M5_Y]:
             cut.append(cyl('c', w/2, yy, -2, d, w+4, M['hole'], 32, smooth=False))
         bool_cut(bar, cut)
         bevel(bar, 0.4, 2, 60)
-        for yy, d in ((5, 4.0), (20, 4.0), (60, 5.0), (75, 5.0)):
+        for yy, d in [(y - lc_y0, 4.0) for y in M4_Y] + [(y - lc_y0, 5.0) for y in M5_Y]:
             for z in (-0.01, w-0.01): cyl('Gewinde', w/2, yy, z, d*0.82, 0.02, M['black'], 24)
         for z in (w, -0.9):
             box('DMS-Verguss', 2.0, 34.5, z, w-4.0, 11.0, 0.9, M['cell_pot'], 0.4, 3)
@@ -803,9 +808,9 @@ def make_screws():
         for i, (x, y) in enumerate([(cyd_x+u, cyd_y+v) for (u, v) in cyd_holes_uv] + cov_bosses):
             screw_csk('M3x12 %d' % i, x, y, H, 3, 12, 6.0, 1.7, 2.0)
     with grp('m4', (0, 0, 0), 0, C_EL, 'Schrauben M4x10 (Pad)'):
-        for i, yy in enumerate([12, 27]): screw_csk('M4x10 %d' % i, pad_cx, yy, pad_top_z, 4, 10, 8.0, 2.3, 2.5)
+        for i, yy in enumerate(M4_Y): screw_csk('M4x10 %d' % i, pad_cx, yy, pad_top_z, 4, 10, 8.0, 2.3, 2.5)
     with grp('m5', (0, 0, 0), 0, C_EL, 'Schrauben M5x12 (Boden)'):
-        for i, yy in enumerate([70, 85]): screw_csk('M5x12 %d' % i, pad_cx, yy, 0.0, 5, 12, 10.0, 2.8, 3.0, up=True)
+        for i, yy in enumerate(M5_Y): screw_csk('M5x12 %d' % i, pad_cx, yy, 0.0, 5, 12, 10.0, 2.8, 3.0, up=True)
 
 def make_feet(zb):
     with grp('feet', (0, 0, 0), 0, C_GEH, 'Gummifuesse'):

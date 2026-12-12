@@ -117,3 +117,12 @@ Laut Doku noch offen: an welchem CYD-Anschluss die 5 V vom Pololu ankommen und w
 
 - Ein Spritzschutz am Pad (Rand, Mulde, Tropfkragen) wurde ausprobiert und aus **Designgründen verworfen**. Das Pad ist wieder wie vorher (Commit 35fdb60 zurückgenommen), mit Ablaufkerbe, 4,6 mm Platte, Silikonmatte 86 × 86 mm.
 - **Behalten:** Ein Freistich an der Pad-Unterseite vorne. Die verdickte Front-Innenwand (seit der Lichtkammer) ragte 2,3 mm in die Pad-Unterseite (Kollision im Modell). Das Pad hat jetzt vorne 1,6 mm Luft über der Wand. Der Kollisionstest (`part = "pad_check"`) ist leer, auch mit ±1 mm seitlichem Versatz und 1,4 mm Absenkung. Neu gedruckt werden muss nur `pad.stl`.
+
+## 12.12.2026 – Pad drückt den Deckel hoch: Pad-Löcher als Langlöcher
+
+- Problem: Mit dem Pad vom 10.11. (runde M4-Löcher 7 und 22 mm von der vorderen Pad-Kante, Y = 12/27) gehen die Schrauben in die Wägezelle, aber der Deckel liegt an einer Ecke nicht auf und lässt sich dort nicht verschrauben.
+- Ursache (im Modell nachgerechnet): Die M4-Gewinde der echten Zelle liegen doch 5 und 20 mm vom Zellenende (Y = 15/30, wie im Datenblatt). Das Pad mit Löchern bei 12/27 sitzt dadurch 3 mm zu weit hinten (+Y). Rund um das Pad ist nur 1 mm Luft zur Deckel-Öffnung; schon ab ca. 1,1 mm Versatz stößt die hintere Pad-Kante an Öffnung und Zentrierkragen des Deckels, bei 3 mm sind es ca. 2 mm Überdeckung über die ganze hintere Kante (Kollisionsvolumen ca. 537 mm³).
+- Die Korrektur vom 09./10.11. (Löcher 3 mm nach vorne) war also falsch. Wahrscheinlicher Grund für das Problem damals: die Kollision mit der verdickten Frontwand, die erst am 12.11. mit dem Freistich behoben wurde.
+- Änderung (hydrodesk_base.scad: lc_m4_end = 5, pad_hole_slot = 3): Die Pad-Löcher sind jetzt Langlöcher in Y von 12 bis 15 bzw. 27 bis 30 mm (Ø 4,8, Senkung mitgeführt). Passt für beide Lagen, das Pad wird beim Festschrauben in der Deckel-Öffnung mittig ausgerichtet.
+- Geprüft (OpenSCAD, Pad gegen Boden + Deckel): mittig keine Überschneidung; auch bei 0,95 mm Versatz in ±X, ±Y und 1 mm angehoben keine; Überschneidung erst ab 1,1 mm Versatz. Luft rundum also 1,0 mm.
+- Neu gedruckt werden muss **nur** gehaeuse/stl/pad.stl. Boden und Deckel bleiben. Blender-Modell: Zellen-Gewinde und M4-Schrauben wieder bei Y = 15/30, Pad mit Langlöchern.

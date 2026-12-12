@@ -209,9 +209,10 @@ Tipp: Beim Regensensor die Stiftleiste abgewinkelt lassen oder Kabel direkt anl�
 13. **Pad** von oben in die Öffnung legen. Die zwei Senklöcher müssen vorne über den M4-Löchern der Wägezelle liegen.
     Mit 2× M4 × 10 Senkkopf festschrauben. Prüfen: Das Pad darf **nirgends** den Deckel berühren
     (rundherum ca. 1 mm Spalt) – sonst misst die Waage falsch.
-    Hinweis: Bei der Probemontage am 09.11.2026 lagen die M4-Gewinde der echten Wägezelle ca. 3 mm näher an der
-    vorderen Pad-Kante als die Pad-Löcher, das Pad lag dadurch auf dem Deckelrand auf. Ab dieser Fassung
-    (`pad_hole_dy = -3` im .scad) sitzen die Löcher 7 und 22 mm von der vorderen Pad-Kante (vorher 10 und 25 mm).
+    Die Pad-Löcher sind **Langlöcher** (3 mm lang, längs der Wägezelle). Darum: Erst den Deckel festschrauben,
+    dann das Pad in die Öffnung legen, **mittig ausrichten** (rundherum gleich ca. 1 mm Spalt) und erst dann die
+    M4-Schrauben anziehen. Hintergrund (12.12.2026): Mit runden Löchern 7 und 22 mm von der vorderen Pad-Kante
+    saß das Pad 3 mm zu weit hinten und drückte gegen den Deckel; die M4-Gewinde der Zelle liegen 5 und 20 mm von ihrem Ende.
 14. **Silikonmatte** auf 86 × 86 mm zuschneiden und innen in das Pad kleben (deckt die Schraubenköpfe ab).
 15. **Abdeckkappe** hinten in die breite USB-Öffnung drücken, bis der Flansch an der Wand anliegt
     (die Kerbe im Flansch zeigt nach **unten**).

@@ -11,7 +11,7 @@ Du musst **nichts konstruieren**: Die STL-Dateien sind fertig zum Drucken.
 |---|---|---|
 | `stl/base.stl` | **Bodenwanne**: Boden mit allen Haltern, Lichtkammer für den LED-Streifen vorne (mit Falz für den Diffusor), USB-Öffnungen hinten, Mulden für die Gummifüße | **1×** |
 | `stl/cover.stl` | **Deckel**: mit Display-Fenster und Öffnung für das Pad | **1×** |
-| `stl/pad.stl` | **Flaschen-Pad**: 90 × 90 mm Platte, liegt nur auf der Wägezelle | **1×** |
+| `stl/pad.stl` | **Flaschen-Pad**: 88 × 88 mm Platte, liegt nur auf der Wägezelle (2 mm Luft rundum) | **1×** |
 | `stl/kappe_usb.stl` | **Abdeckkappe**: steckbarer Deckel für die breite USB-Öffnung des Displays hinten (Programmier-Anschluss) | **1×** (am besten 2×, falls eine verloren geht) |
 | `stl/diffusor_led.stl` | **Diffusor-Leiste**: 166,7 × 16,7 × 1 mm, wird vorne in den Falz vor den LED-Streifen gesetzt und macht aus den einzelnen LEDs eine gleichmäßige Lichtlinie | **1×** (weißes PLA oder naturfarbenes PETG, siehe Abschnitt 3) |
 | `stl/schalter_keile.stl` | **2 Klemmkeile** (je 7,6 mm lang, 1,1 mm dick) für den Ein/Aus-Schalter: werden von oben hinter den Schalter gedrückt und halten ihn in seiner Tasche (Abschnitt 7b) | **1×** (= 2 Keile; am besten 2× drucken, dann hast du Ersatz) |
@@ -28,12 +28,12 @@ Du musst **nichts konstruieren**: Die STL-Dateien sind fertig zum Drucken.
 ## 2. Maße des fertigen Geräts
 
 * **180 mm breit × 100 mm tief × 25 mm hoch** (mit Gummifüßen ca. 3 mm höher)
-* Links: Display (Hochformat), rechts: Flaschen-Pad 90 × 90 mm
+* Links: Display (Hochformat), rechts: Flaschen-Pad 88 × 88 mm
 * Höhe 25 mm statt 20 mm, weil die Wägezelle allein schon 12,7 mm hoch ist:
   Boden 2 + Sockel 3 + Wägezelle 12,7 + Pad 4,6 + Tropfrand 2,3 = 24,6 mm.
   Mit 20 mm geht es nicht.
-* Tiefe 100 mm statt 95 mm, weil das Pad 90 mm groß ist und rundherum 1 mm Luft
-  und ein Deckelrand von 4 mm gebraucht werden (90 + 2 + 8 = 100).
+* Tiefe 100 mm statt 95 mm, weil die Deckel-Öffnung 92 mm groß ist (Pad 88 mm + rundherum 2 mm Luft)
+  und ein Deckelrand von 4 mm gebraucht wird (92 + 8 = 100).
 
 ---
 
@@ -208,12 +208,13 @@ Tipp: Beim Regensensor die Stiftleiste abgewinkelt lassen oder Kabel direkt anl�
     **Gefühlvoll anziehen.**
 13. **Pad** von oben in die Öffnung legen. Die zwei Senklöcher müssen vorne über den M4-Löchern der Wägezelle liegen.
     Mit 2× M4 × 10 Senkkopf festschrauben. Prüfen: Das Pad darf **nirgends** den Deckel berühren
-    (rundherum ca. 1 mm Spalt) – sonst misst die Waage falsch.
+    (rundherum 2 mm Spalt zur Deckel-Öffnung, zur Unterschale seitlich mindestens 2 mm, über der verdickten Frontwand 1,6 mm) – sonst misst die Waage falsch.
     Die Pad-Löcher sind **Langlöcher** (3 mm lang, längs der Wägezelle). Darum: Erst den Deckel festschrauben,
-    dann das Pad in die Öffnung legen, **mittig ausrichten** (rundherum gleich ca. 1 mm Spalt) und erst dann die
+    dann das Pad in die Öffnung legen, **mittig ausrichten** (rundherum gleich 2 mm Spalt) und erst dann die
     M4-Schrauben anziehen. Hintergrund (12.12.2026): Mit runden Löchern 7 und 22 mm von der vorderen Pad-Kante
     saß das Pad 3 mm zu weit hinten und drückte gegen den Deckel; die M4-Gewinde der Zelle liegen 5 und 20 mm von ihrem Ende.
 14. **Silikonmatte** auf 86 × 86 mm zuschneiden und innen in das Pad kleben (deckt die Schraubenköpfe ab).
+    Der Tropfrand ist nur 0,8 mm breit, das Innenmaß beträgt 86,4 mm. Schneide die Matte lieber auf 85,5 × 85,5 mm zu, dann passt sie sicher.
 15. **Abdeckkappe** hinten in die breite USB-Öffnung drücken, bis der Flansch an der Wand anliegt
     (die Kerbe im Flansch zeigt nach **unten**).
 16. Fertig! Waage in der Software tarieren und kalibrieren (z. B. mit einer vollen 0,5-l-Flasche = ca. 500 g Wasser + Flasche).

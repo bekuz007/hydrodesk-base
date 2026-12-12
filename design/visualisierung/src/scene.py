@@ -594,7 +594,7 @@ def build_all(cables=False):
     cover = import_stl('Deckel', SRC+'cover.stl', M['pla']); group('cover', [cover])
     anchor('cover', 'cover', (178, 60, 25)); anchor('cover_win', 'cover', (29.4, 85, 25))
     pad = import_stl('Flaschenplatte', SRC+'pad.stl', M['pad']); group('pad', [pad])
-    anchor('pad', 'pad', (170, 70, 24.6)); anchor('pad_notch', 'pad', (81.5, 50, 23))
+    anchor('pad', 'pad', (169, 70, 24.6)); anchor('pad_notch', 'pad', (82.5, 50, 23))
     cap = import_stl('Abdeckkappe USB', SRC+'cap.stl', M['pla']); group('cap', [cap])
     anchor('cap', 'cap', (14.5, 101.2, 17))
     make_mat(); make_cyd(); make_battery(); make_boost(); make_tc(); make_fet(); make_cmp(); make_switch(); make_keil()

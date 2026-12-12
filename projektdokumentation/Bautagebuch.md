@@ -126,3 +126,10 @@ Laut Doku noch offen: an welchem CYD-Anschluss die 5 V vom Pololu ankommen und w
 - Änderung (hydrodesk_base.scad: lc_m4_end = 5, pad_hole_slot = 3): Die Pad-Löcher sind jetzt Langlöcher in Y von 12 bis 15 bzw. 27 bis 30 mm (Ø 4,8, Senkung mitgeführt). Passt für beide Lagen, das Pad wird beim Festschrauben in der Deckel-Öffnung mittig ausgerichtet.
 - Geprüft (OpenSCAD, Pad gegen Boden + Deckel): mittig keine Überschneidung; auch bei 0,95 mm Versatz in ±X, ±Y und 1 mm angehoben keine; Überschneidung erst ab 1,1 mm Versatz. Luft rundum also 1,0 mm.
 - Neu gedruckt werden muss **nur** gehaeuse/stl/pad.stl. Boden und Deckel bleiben. Blender-Modell: Zellen-Gewinde und M4-Schrauben wieder bei Y = 15/30, Pad mit Langlöchern.
+
+## 12.12.2026 (Nachmittag) – Pad 88 × 88 mm: 2 mm Luft rundherum
+
+- Auslöser: Im Blender-Modell sah das Pad am Gehäuse „anliegend“ aus. Nachgemessen in hydrodesk_realistisch.blend und hydrodesk_komplett.blend (Weltkoordinaten, alle Modifier angewendet): Das Pad **berührt nichts** (keine Überschneidung), aber der Spalt war nur 1,0 mm (Deckel-Öffnung und Wand der Unterschale links) bzw. 1,5 mm (rechts). Die Modelle sind mit den STL-Dateien identisch. 1 mm sieht in der Perspektive wie „kein Spalt“ aus und ist für den Druck zu knapp.
+- Änderung (hydrodesk_base.scad): pad_size 90 → **88 mm** (Mitte unverändert), Deckel-Öffnung bleibt 92 mm (Deckel und Unterschale müssen nicht neu gedruckt werden). Tropfrand 1,6 → **0,8 mm** (2 Bahnen), damit die 86-mm-Matte (modelliert 85,8 mm) noch in das Innenmaß von 86,4 mm passt. Freistich vor der verdickten Frontwand 1,5 → 2,2 mm. Langlöcher, Senkungen, Ablaufkerbe und Freikanal bleiben.
+- Geprüft (Boolean und Mindestabstand): Pad gegen Deckel 2,0 mm rundherum, gegen Unterschale seitlich mindestens 2,05 mm; nur über der verdickten Frontwand bleiben 1,6 mm senkrecht Luft (mehr geht bei 2,4 mm Plattenstärke nicht). Überschneidung 0 mm³. Das Pad darf sich bis 2,0 mm in jede Richtung verschieben.
+- Neu gedruckt werden muss nur gehaeuse/stl/pad.stl. Matte besser auf 85,5 × 85,5 mm zuschneiden.

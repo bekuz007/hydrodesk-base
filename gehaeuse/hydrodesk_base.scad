@@ -21,7 +21,7 @@ e   = 0.01;          // kleiner Ueberstand fuer saubere Boolean-Schnitte
 
 /* ===================== AUSSENMASSE ===================== */
 W        = 180;      // Breite X
-D        = 100;      // Tiefe Y  (95 gewuenscht -> 100 noetig, damit 90er Pad + 1 mm Spalt + 4 mm Rahmen passt)
+D        = 100;      // Tiefe Y  (95 gewuenscht -> 100 noetig, damit Deckel-Oeffnung 92 mm + Rahmen passt)
 H        = 25;       // Gesamthoehe inkl. Deckel (20 unmoeglich: Waegezelle 12,7 + Boden + Abstandshalter + Pad)
 R_corner = 8;        // senkrechter Eckradius
 wall     = 2.4;      // Wandstaerke (6 Bahnen a 0,4)
@@ -144,8 +144,10 @@ elko_x = mos_x + mos_w - 1 - elko_d;  elko_y = mos_y + 1.5;     // rechts auf de
 hx_w = 34; hx_l = 21;    hx_x = 136; hx_y = 60;          // HX711
 
 /* ===================== Pad / Waegezelle ===================== */
-pad_size = 90;   pad_gap = 1.0;   pad_r = 4;
-open_size = pad_size + 2*pad_gap;          // 92
+// Stand 12.12.2026 (nach Messung in Blender): Pad 88 x 88 statt 90 x 90 -> 2,0 mm Luft rundum zur Deckel-Oeffnung (92 x 92,
+// unveraendert, Deckel und Unterschale bleiben wie gedruckt). Rand dafuer nur 0,8 mm (2 Bahnen), damit die 86-mm-Matte noch passt.
+pad_size = 88;   pad_gap = 2.0;   pad_r = 4;
+open_size = pad_size + 2*pad_gap;          // 92 (Deckel-Oeffnung, bleibt)
 pad_cx = 126;    pad_cy = D/2;
 pad_x0 = pad_cx - pad_size/2;  pad_y0 = pad_cy - pad_size/2;
 open_x0 = pad_cx - open_size/2; open_y0 = pad_cy - open_size/2;
@@ -163,15 +165,16 @@ lc_z0 = floor_t + lc_boss_h;               // Unterkante Waegezelle = 5
 pad_z0 = lc_z0 + lc_h;                     // Unterkante Pad-Rippen/-Sockel = 17.7
 pad_under = 2.2;                           // Rippen + Sockel unter der Platte (=Abstandshalter)
 pad_t = 2.4;                               // Plattenstaerke
-rim_h = 2.3;  rim_w = 1.6;                 // Tropfrand
+rim_h = 2.3;  rim_w = 0.8;                 // Tropfrand (0,8 = 2 Bahnen; Innenmass 88 - 1,6 = 86,4 mm fuer die 86-mm-Matte)
 notch_w = 8;                               // Ablaufkerbe im Rand (links, Richtung Sensor)
 rib_t = 1.6;                               // (nicht mehr benutzt)
 chan_w = 15;                               // Breite Freikanal ueber der Zelle (Zelle 12,7)
 pad_sock_y1 = lc_y0 + lc_hole_end + lc_hole_pitch + 4.5;  // Ende Auflage-Sockel (34.5)
 // Pad-Loecher (Stand 12.12.2026): Langloecher in Y von Y = 12 bis 15 bzw. 27 bis 30 (Lochmitte), Breite 4,8 mm.
-// Bei mittig liegendem Pad (1 mm Luft rundum zur Deckel-Oeffnung) sitzen die Schrauben am hinteren Ende (Y = 15/30).
+// Bei mittig liegendem Pad (2 mm Luft rundum zur Deckel-Oeffnung) sitzen die Schrauben am hinteren Ende (Y = 15/30).
 // Das vordere Ende (Y = 12/27) ist die Lage des Pads vom 10.11. -> passt fuer beide Lagen; Pad beim Festschrauben mittig halten.
 // Verlauf: 09.11. Langloch in X (a8420ac, falsch), 09.11. rund bei 12/27 (c067896, Pad stoesst hinten an den Deckel).
+pad_front_air = 2.2;                       // Luft vor der verdickten Frontwand (Pad-Rippen), mind. 2 mm
 pad_hole_slot = 3.0;                       // Langloch-Laenge in Y (Richtung vordere Pad-Kante)
 pad_plate_z = pad_z0 + pad_under;          // 19.9
 pad_top_z   = pad_plate_z + pad_t;         // 22.3
@@ -476,8 +479,9 @@ module pad(){
       rbox([pad_x0,pad_y0,pad_z0],[pad_size,pad_size,pad_under+e],pad_r);
     }
     // Freistich vorne: Die verdickte Front-Innenwand (bis Y = front_in, Oberkante Z = front_thick_top) ragte in Pad-Rippen/-Platte
-    // (Kollision laengs der Vorderkante, 2,3 mm tief) -> Pad darf dort nicht aufliegen; 1,6 mm Luft ueber der Wand, 1,5 mm vor der Wand
-    translate([pad_x0-1, pad_y0-1, pad_z0-1]) cube([pad_size+2, (front_in+1.5)-(pad_y0-1), (front_thick_top+1.6)-(pad_z0-1)]);
+    // (Kollision laengs der Vorderkante, 2,3 mm tief) -> Pad darf dort nicht aufliegen; 1,6 mm Luft ueber der Wand (mehr geht nicht,
+    // sonst bleibt von der 2,4-mm-Platte zu wenig), seitlich pad_front_air = 2,2 mm vor der Wand (Stand 12.12.2026, vorher 1,5)
+    translate([pad_x0-1, pad_y0-1, pad_z0-1]) cube([pad_size+2, (front_in+pad_front_air)-(pad_y0-1), (front_thick_top+1.6)-(pad_z0-1)]);
     // Freikanal ueber dem Biegebalken: Pad beruehrt die Zelle NUR am vorderen Ende (Sockel, Y < pad_sock_y1)
     translate([pad_cx-chan_w/2, pad_sock_y1, pad_z0-1]) cube([chan_w, pad_y0+pad_size-pad_sock_y1+1, pad_under+1]);
     // M4-Senkschrauben von oben in das freie Ende der Waegezelle
@@ -578,7 +582,9 @@ module components(){
   cob_strip();
   loadcell();
 }
-module mat(){ color([0.25,0.25,0.25]) translate([pad_x0+rim_w+0.5, pad_y0+rim_w+0.5, pad_top_z]) cube([pad_size-2*rim_w-1, pad_size-2*rim_w-1, mat_t]); }
+mat_size = 85.8;                           // Silikonmatte, auf 86 x 86 zugeschnitten (Modell: 85,8); Innenmass des Rands = pad_size - 2*rim_w
+assert(pad_size - 2*rim_w >= mat_size + 0.5, "Silikonmatte passt nicht in den Rand");
+module mat(){ color([0.25,0.25,0.25]) translate([pad_x0+(pad_size-mat_size)/2, pad_y0+(pad_size-mat_size)/2, pad_top_z]) cube([mat_size, mat_size, mat_t]); }
 
 housing_col = [0.82,0.82,0.82];
 pad_col     = [0.15,0.45,0.85];

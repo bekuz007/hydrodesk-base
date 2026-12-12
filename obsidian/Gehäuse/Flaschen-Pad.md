@@ -5,7 +5,7 @@ tags:
 
 # Flaschen-Pad
 
-Druckteil `stl/pad.stl`: **90 × 90 mm** große Platte (4,6 mm), die nur auf der [[Wägezelle]] liegt (1 mm Spalt rundherum). Oben wird eine Silikonmatte **86 × 86 mm** eingeklebt. Das Pad hat einen Tropfrand mit Ablaufkerbe zur Display-Seite.
+Druckteil `stl/pad.stl`: **88 × 88 mm** große Platte (4,6 mm), die nur auf der [[Wägezelle]] liegt (2 mm Spalt rundherum). Oben wird eine Silikonmatte **86 × 86 mm** eingeklebt. Das Pad hat einen Tropfrand mit Ablaufkerbe zur Display-Seite.
 
 Korrekturen am Modell:
 

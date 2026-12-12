@@ -42,7 +42,7 @@ Echte Blender-Renders (Cycles) aus dem 3D-Modell des Gehäuses. Alle Bilder in v
 ## ✨ Funktionen
 
 - **Jede Flasche passt** – keine teure Smart-Flasche nötig
-- **Gewicht → ml**: 5-kg-Wägezelle + HX711 unter einem schwimmend gelagerten 90 × 90 mm Flaschen-Pad
+- **Gewicht → ml**: 5-kg-Wägezelle + HX711 unter einem schwimmend gelagerten 88 × 88 mm Flaschen-Pad
 - **Flaschen-Kalibrierung per Touch-Tasten „Leer“ und „Voll“**: leere Flasche auflegen → Leer, volle Flasche → Voll; Inhalt = aktuelles Gewicht − Leergewicht
 - **Tagesziel, Fortschritt und nächste Erinnerung** immer sichtbar auf dem Display
 - **LED-Lichtlinie** an der Vorderkante: COB-LED-Streifen WS2812B (26 einzeln ansteuerbare LEDs, 5 mm breit) hinter einer gedruckten Diffusor-Leiste – keine einzelnen Lichtpunkte, sondern eine durchgehende Linie:
@@ -72,7 +72,7 @@ Echte Blender-Renders (Cycles) aus dem 3D-Modell des Gehäuses. Alle Bilder in v
 ```
 +----------------------------------------------------------+
 |  [ DISPLAY  ]  |  Mittel-  |  [                       ]  |
-|  [ Hochform.]  |  streifen |  [   FLASCHEN-PAD 90x90  ]  |
+|  [ Hochform.]  |  streifen |  [   FLASCHEN-PAD 88x88  ]  |
 |  [  2,8"    ]  |           |  [   (schwimmend auf der ]  |
 |  [  Touch   ]  |           |  [    Wägezelle)         ]  |
 +----------------------------------------------------------+
@@ -82,7 +82,7 @@ Echte Blender-Renders (Cycles) aus dem 3D-Modell des Gehäuses. Alle Bilder in v
 - **Links:** ESP32-Touch-Display („Cheap Yellow Display“ ESP32-2432S028R) im Hochformat, darunter Akku und 5-V-Wandler (Pololu S13V10F5)
 - **Mitte:** TC4056-USB-C-Lader an der Rückwand, FET-Platine (30 × 24,5 mm, 2 × AO3401A + BC547B), Auswertemodul des Regensensors
 - **Links außen:** Ein/Aus-Schiebeschalter (C&K OS102011MS2QN1) in einer Tasche der Seitenwand, gehalten von 2 Klemmkeilen
-- **Rechts:** 90 × 90 mm Flaschen-Pad, liegt nur auf der Wägezelle (1 mm Spalt rundherum); darunter Wägezelle, HX711 und Regensensor
+- **Rechts:** 88 × 88 mm Flaschen-Pad, liegt nur auf der Wägezelle (2 mm Spalt rundherum); darunter Wägezelle, HX711 und Regensensor
 - **Hinten:** USB-Öffnungen – Programmier-Öffnung des CYD mit **steckbarer Abdeckkappe**, USB-C zum Laden offen; **vorne:** Lichtkammer über fast die ganze Breite – der COB-Streifen klebt an ihrer Rückwand, davor sitzt die 1 mm dünne Diffusor-Leiste in einem Falz
 
 | Explosionsansicht | Innenansicht ohne Deckel |

@@ -654,6 +654,9 @@ const int16_t HOEHE  = 320;
 
 bool touchBereit = false;
 
+// CYD im Gehäuse eingebaut: Bild um 180° drehen (true). Für das CYD lose auf dem Tisch: false.
+const bool CYD_GEDREHT = true;
+
 // Hintergrundlicht per PWM (V4, M1). In Wokwi zeigt die Hilfs-LED "LICHT" an GPIO21 den Wert.
 void hintergrundlichtSetzen(uint8_t wert) {
   lichtWert = wert;
@@ -663,7 +666,7 @@ void hintergrundlichtSetzen(uint8_t wert) {
 void anzeigeInit() {
 #if HYDRO_CYD
   tft.init();                        // (TFT_eSPI schaltet ggf. TFT_BL ein -> LEDC erst danach)
-  tft.setRotation(0);                // Hochformat 240 x 320
+  tft.setRotation(CYD_GEDREHT ? 2 : 0);  // Hochformat 240 x 320, 2 = um 180° gedreht (Einbaulage im Gehäuse)
   touchSpi.begin(25, 39, 32, 33);
   touch.begin(touchSpi);
   touch.setRotation(0);
@@ -695,6 +698,10 @@ bool readTouch(int16_t& x, int16_t& y) {
   TS_Point p = touch.getPoint();
   x = constrain(map(p.x, TOUCH_X_MIN, TOUCH_X_MAX, 0, BREITE - 1), 0, BREITE - 1);
   y = constrain(map(p.y, TOUCH_Y_MIN, TOUCH_Y_MAX, 0, HOEHE - 1), 0, HOEHE - 1);
+  if (CYD_GEDREHT) {                 // Touch passend zur 180°-Drehung des Bildes spiegeln
+    x = BREITE - 1 - x;
+    y = HOEHE - 1 - y;
+  }
 #else
   if (touch.touched() == 0) return false;
   TS_Point p = touch.getPoint();

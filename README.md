@@ -7,7 +7,37 @@ HydroDesk Base ist ein flaches, rechteckiges Gerät (180 × 100 × 25 mm), auf d
 Eine 5-kg-Wägezelle misst das Gewicht und rechnet es in getrunkene Milliliter um.
 Das eingebaute 2,8"-Touch-Display zeigt Tagesziel, Fortschritt und Erinnerungen – eine gleichmäßig leuchtende Lichtlinie an der Vorderkante (COB-LED-Streifen hinter einem gedruckten Diffusor) erinnert ans Trinken.
 
-![HydroDesk Base – Produktbild](design/visualisierung/hydrodesk_produkt.png)
+![HydroDesk Base – Produktbild](design/renders/hydrodesk_hero.jpg)
+
+## 📸 Produktbilder
+
+Echte Blender-Renders (Cycles) aus dem 3D-Modell des Gehäuses. Alle Bilder in voller Auflösung (PNG und JPG): [`design/renders/`](design/renders/)
+
+| Mit Flasche auf der Waage | Schräg von vorne |
+|---|---|
+| ![Mit Flasche](design/renders/hydrodesk_flasche.jpg) | ![Schräg](design/renders/hydrodesk_angle.jpg) |
+
+| Frontansicht | Von oben |
+|---|---|
+| ![Front](design/renders/hydrodesk_front.jpg) | ![Von oben](design/renders/hydrodesk_topfront.jpg) |
+
+| Flache Perspektive | Dunkler Hintergrund |
+|---|---|
+| ![Flache Perspektive](design/renders/hydrodesk_lowangle.jpg) | ![Dunkel](design/renders/hydrodesk_hero_dark.jpg) |
+
+| Explosionsansicht | Röntgenansicht |
+|---|---|
+| ![Explosion](design/renders/hydrodesk_explosion.jpg) | ![Röntgen](design/renders/hydrodesk_xray.jpg) |
+
+### LED-Zustände der Lichtlinie
+
+| 🔵 Blau – trinken | 🟢 Grün – Ziel erreicht | 🔴 Rot – Fehler / Akku |
+|---|---|---|
+| ![Blau](design/renders/hydrodesk_hero.jpg) | ![Grün](design/renders/hydrodesk_led_gruen.jpg) | ![Rot](design/renders/hydrodesk_led_rot.jpg) |
+
+| ⚪ Weiß, gedimmt – Bluetooth sucht | 🟣 Lila – Bluetooth | Aus – Normalzustand |
+|---|---|---|
+| ![Weiß](design/renders/hydrodesk_led_weiss.jpg) | ![Lila](design/renders/hydrodesk_led_lila.jpg) | ![Aus](design/renders/hydrodesk_led_aus.jpg) |
 
 ## ✨ Funktionen
 
@@ -19,6 +49,9 @@ Das eingebaute 2,8"-Touch-Display zeigt Tagesziel, Fortschritt und Erinnerungen 
   - 🔵 blau = trinken
   - 🟢 grün = Ziel erreicht
   - 🔴 rot = Akku niedrig / Fehler
+  - ⚪ weiß gedimmt (blinkt) = Bluetooth sucht
+  - 🟣 lila (blinkt) = Bluetooth
+  - aus = Normalzustand (der weiß gedruckte Diffusor bleibt weiß)
   - bei Wasser bleibt der Streifen dunkel (ab V4 ohne Strom)
 - **Wasser-Sicherheitsabschaltung**: Regensensor erkennt Nässe, ein P-MOSFET (AO3401A, High-Side) schaltet die 5 V des LED-Streifens ab → Sperrbildschirm **„WASSER ERKANNT · STROM AUS“**
 - **Akkubetrieb**: LiPo 2000 mAh, Laden per USB-C (TC4056), 5-V-Wandler Pololu S13V10F5
@@ -70,7 +103,7 @@ Das eingebaute 2,8"-Touch-Display zeigt Tagesziel, Fortschritt und Erinnerungen 
 |---|---|
 | ![Ein/Aus-Schalter](design/visualisierung/hydrodesk_detail_schalter.png) | ![FET-Platine](design/visualisierung/hydrodesk_detail_fet_platine.png) |
 
-Renderbilder: [`design/visualisierung/`](design/visualisierung/) · 3D-Modell zum Drehen (GLB/STL/3MF): [`design/3d_modell/`](design/3d_modell/) · technische OpenSCAD-Vorschauen: [`gehaeuse/preview/`](gehaeuse/preview/)
+Renderbilder: [`design/renders/`](design/renders/) und [`design/visualisierung/`](design/visualisierung/) · 3D-Modell zum Drehen (GLB/STL/3MF): [`design/3d_modell/`](design/3d_modell/) · technische OpenSCAD-Vorschauen: [`gehaeuse/preview/`](gehaeuse/preview/)
 
 Details zu Druck, Schrauben und Zusammenbau: [`gehaeuse/ANLEITUNG.md`](gehaeuse/ANLEITUNG.md)
 
